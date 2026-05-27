@@ -1,0 +1,117 @@
+<html>
+	<head>
+		<title> Time Converter App 2 </title>
+		<style>
+			*{ font-size:40px; text-align:center;}
+			body {background-color:linen;}
+		</style>
+
+	</head>
+
+	<body>
+
+		<h1>Time Converter App </h1>
+		<form onsubmit="convert(event)">
+		<input type="number"  id="id_time"
+		placeholder="Enter Time" />
+		<br/><br/>
+		<label> Source </label>
+		<select id="id_src">
+			<option value="hr"> Hour </option>
+			<option value="mi"> Minute </option>
+			<option value="ss"> Second </option>
+		</select>
+
+		<label> Target </label>
+		<select id="id_target">
+			<option value="hr"> Hour </option>
+			<option value="mi"> Minute </option>
+			<option value="ss"> Second </option>
+		</select>
+		<br/><br/>
+		<input type="submit"  value="Convert" />
+	</form>
+	<h2 id="id_msg"></h2>
+
+	<script>
+
+			function convert(event)
+		{
+			event.preventDefault();
+			let time = document.getElementById("id_time");
+			let src = document.getElementById("id_src");
+			let target = document.getElementById("id_target");
+			let msg = document.getElementById("id_msg");
+
+			if (time.value === "")
+			{
+				alert("Please enter time");
+				msg.textContent = "";
+				time.focus();
+				return;
+			}
+
+			
+		let t = parseInt(time.value);
+		if(t<=0)
+		{
+			alert("Please enter time which is >=0");
+			msg.textContent = "";
+			time.focus();
+			return;
+		}
+
+		if (src.value === "hr")
+		{
+			let res = 0;
+			if (target.value === "hr") { 
+				res = t;
+			}
+			else if(target.value === "mi") {
+				res = t * 60;
+			}
+			else if (target.value === "ss") {
+				res = t * 3600;
+			}
+			msg.textContent = res;
+		}
+
+		else if (src.value === "mi")
+		{
+			let res = 0;
+			if (target.value === "hr") { 
+				res = t / 60;
+			}
+			else if(target.value === "mi") {
+				res = t ;
+			}
+			else if (target.value === "ss") {
+				res = t * 60;
+			}
+			msg.textContent = res;
+		}
+
+
+		else if (src.value === "ss")
+		{
+			let res = 0;
+			if (target.value === "hr") { 
+				res = t / 3600;
+			}
+			else if(target.value === "mi") {
+				res = t / 60;
+			}
+			else if (target.value === "ss") {
+				res = t ;
+			}
+			msg.textContent = res;
+		}
+
+	}
+	</script>
+	</body>
+
+
+
+
+</html>
